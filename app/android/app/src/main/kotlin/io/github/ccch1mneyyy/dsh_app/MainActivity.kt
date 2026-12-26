@@ -21,6 +21,7 @@ import android.view.SurfaceView
 import android.view.View
 import android.view.ViewGroup
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.RenderMode
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.plugin.common.MethodChannel
@@ -36,6 +37,9 @@ import java.lang.ref.WeakReference
 import java.util.TimeZone
 
 class MainActivity : FlutterActivity() {
+    // MuMu/x86_64 emulator: SurfaceView + Vulkan probe deadlocks in FlutterJNI.onSurfaceCreated.
+    override fun getRenderMode(): RenderMode = RenderMode.texture()
+
     private var appChannel: MethodChannel? = null
     private val assistantMain = Handler(Looper.getMainLooper())
     private var assistantYield: MethodChannel.Result? = null
