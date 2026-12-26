@@ -38,7 +38,7 @@ import java.util.TimeZone
 
 class MainActivity : FlutterActivity() {
     // MuMu/x86_64 emulator: SurfaceView + Vulkan probe deadlocks in FlutterJNI.onSurfaceCreated.
-    override fun getRenderMode(): RenderMode = RenderMode.texture()
+    override fun getRenderMode(): RenderMode = RenderMode.texture
 
     private var appChannel: MethodChannel? = null
     private val assistantMain = Handler(Looper.getMainLooper())
